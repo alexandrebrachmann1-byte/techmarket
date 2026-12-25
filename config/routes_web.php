@@ -24,4 +24,7 @@ return [
     ['POST', '/forgot-password', 'App\\Web\\Controllers\\AuthController#sendResetLink'],
     ['GET', '/reset-password', 'App\\Web\\Controllers\\AuthController#showReset'],
     ['POST', '/reset-password', 'App\\Web\\Controllers\\AuthController#resetPassword'],
+
+    // Annonces 
+    ['GET', '/listings', 'App\\Web\\Controllers\\ListingController#index'],
 ];

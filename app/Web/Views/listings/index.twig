@@ -1,0 +1,15 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Toutes les annonces{% endblock %}
+
+{% block content %}
+    <h1>Toutes les annonces</h1>
+    <ul>
+        {% for listing in listings %}
+            <li>{{ listing.title }}
+                {{ listing.price }} €</li>
+        {% else %}
+            <li>Aucune annonce pour le moment.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

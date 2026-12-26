@@ -4,15 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Framework MVC{% endblock %}</title>
+    <title>{% block title %}Techmarket{% endblock %}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
     <header class="site-header">
-        <a class="logo" href="{{ url('/') }}">MVC pédagogique</a>
+        <a class="logo" href="{{ url('/') }}">Techmarket</a>
         <nav>
             <a href="{{ url('/') }}">Accueil</a>
+            <a href="{{ url('/listings') }}">Annonces</a>
             {% if auth_user %}
+                <a href="{{ url('/listings/create') }}">Publier une annonce</a>
                 <span>{{ auth_user.username }}</span>
                 <form class="inline" method="post" action="{{ url('/logout') }}">
                     {{ csrf_field() }}

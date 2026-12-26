@@ -8,28 +8,28 @@
         {{ csrf_field() }}
         <label>
             Titre
-            <input type="text" name="title" maxlength="100" required>
+            <input type="text" name="title" maxlength="100" required value="{{ old.title ?? '' }}">
         </label>
         <label>
             Description
-            <textarea name="description"></textarea>
+            <textarea name="description">{{ old.description ?? '' }}</textarea>
         </label>
         <label>
             Prix
-            <input type="number" name="price" min="0" step="0.01" required>
+            <input type="number" name="price" min="0" step="0.01" required value="{{ old.price ?? '' }}">
         </label>
         <label>
-            Etat du produit
+            État du produit
             <select name="item_condition">
                 <option value="new">Neuf</option>
                 <option value="like_new">Comme neuf</option>
                 <option value="good">Bon état</option>
-                <option value="fair">Etat correct</option>
+                <option value="fair">État correct</option>
                 <option value="for_parts">Pour pièces</option>
             </select>
         </label>
         <label>
-            Categorie
+            Catégorie
             <select name="category_id">
                 {% for category in categories %}
                     <option value="{{ category.id }}">{{ category.name }}</option>

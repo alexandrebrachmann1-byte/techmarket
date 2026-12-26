@@ -32,18 +32,21 @@ final class ListingController extends Controller
             $input = ListingInputDTO::fromArray($request->all());
         } catch (ValidationException $e) {
             $this->session->flash('errors', $e->errors);
+            $this->session->flash('old', $request->all());
             $this->redirect('/listings/create');
         }
 
-        $title = trim($input->title);
+        $title = trim($input->title); 
         if ($title === '' || mb_strlen($title) > 100) {
             $this->session->flash('error', 'Titre trop long ou inexistant');
+            $this->session->flash('old', $request->all());          
             $this->redirect('/listings/create');
         }
 
         $price = $input->price;
         if ($price < 0) {
             $this->session->flash('error', 'Prix négatif interdit');
+            $this->session->flash('old', $request->all());
             $this->redirect('/listings/create');
         }
 
@@ -51,12 +54,14 @@ final class ListingController extends Controller
         $conditions = ["new", "like_new", "good", "fair", "for_parts"];
         if (!in_array($item_condition, $conditions, true)) {
             $this->session->flash('error', 'Etat du produit invalide');
+            $this->session->flash('old', $request->all());
             $this->redirect('/listings/create');
         }
 
         $category_id = $input->category_id;
         if (Category::find($category_id) === null) {
             $this->session->flash('error', 'Choix de categorie obligatoire');
+            $this->session->flash('old', $request->all());
             $this->redirect('/listings/create');
         }
 

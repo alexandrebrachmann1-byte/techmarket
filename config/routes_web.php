@@ -29,4 +29,5 @@ return [
     ['GET', '/listings', 'App\\Web\\Controllers\\ListingController#index'],
     ['GET', '/listings/create', 'App\\Web\\Controllers\\ListingController#create', ['middleware' => [AuthMiddleware::class]]],
     ['POST', '/listings', 'App\\Web\\Controllers\\ListingController#store', ['middleware' => [AuthMiddleware::class]]],
+    ['GET', '/listings/[i:id]', 'App\\Web\\Controllers\\ListingController#show'],
 ];

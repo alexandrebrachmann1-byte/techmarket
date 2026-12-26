@@ -9,6 +9,7 @@ use Core\Request;
 use App\Models\Listing;
 use App\Models\Category;
 use App\DTO\ListingInputDTO;
+use Core\HttpException;
 use Core\ValidationException;
 
 final class ListingController extends Controller
@@ -18,6 +19,16 @@ final class ListingController extends Controller
     {
         $listings = Listing::all();
         $this->view('listings/index.twig', ['listings' => $listings]);
+    }
+
+    public function show(Request $request): void
+    {
+        $id = (int) $request->param('id');
+        $listing = Listing::find($id);
+        if ($listing === null){
+            throw new HttpException(404,"Annonce introuvable");
+        }
+        $this->view('listings/show.twig', ['listing' => $listing]);
     }
 
     public function create(Request $request): void

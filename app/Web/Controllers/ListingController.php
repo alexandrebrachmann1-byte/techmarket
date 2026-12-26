@@ -7,6 +7,9 @@ namespace App\Web\Controllers;
 use Core\Controller;
 use Core\Request;
 use App\Models\Listing;
+use App\Models\Category;
+use App\DTO\ListingInputDTO;
+use Core\ValidationException;
 
 final class ListingController extends Controller
 {
@@ -15,5 +18,58 @@ final class ListingController extends Controller
     {
         $listings = Listing::all();
         $this->view('listings/index.twig', ['listings' => $listings]);
+    }
+
+    public function create(Request $request): void
+    {
+        $categories = Category::all();
+        $this->view('listings/create.twig', ['categories' => $categories]);
+    }
+
+    public function store(Request $request): void
+    {
+        try {
+            $input = ListingInputDTO::fromArray($request->all());
+        } catch (ValidationException $e) {
+            $this->session->flash('errors', $e->errors);
+            $this->redirect('/listings/create');
+        }
+
+        $title = trim($input->title);
+        if ($title === '' || mb_strlen($title) > 100) {
+            $this->session->flash('error', 'Titre trop long ou inexistant');
+            $this->redirect('/listings/create');
+        }
+
+        $price = $input->price;
+        if ($price < 0) {
+            $this->session->flash('error', 'Prix négatif interdit');
+            $this->redirect('/listings/create');
+        }
+
+        $item_condition = $input->item_condition;
+        $conditions = ["new", "like_new", "good", "fair", "for_parts"];
+        if (!in_array($item_condition, $conditions, true)) {
+            $this->session->flash('error', 'Etat du produit invalide');
+            $this->redirect('/listings/create');
+        }
+
+        $category_id = $input->category_id;
+        if (Category::find($category_id) === null) {
+            $this->session->flash('error', 'Choix de categorie obligatoire');
+            $this->redirect('/listings/create');
+        }
+
+        Listing::insert([
+            'user_id' => $this->auth->id(),
+            'title' => $title,
+            'description' => $input->description,
+            'price' => $input->price,
+            'item_condition' => $input->item_condition,
+            'category_id' => $input->category_id
+        ]);
+
+        $this->session->flash('success', 'Annonce publiée.');
+        $this->redirect('/listings');
     }
 }

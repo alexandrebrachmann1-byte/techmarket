@@ -30,4 +30,6 @@ return [
     ['GET', '/listings/create', 'App\\Web\\Controllers\\ListingController#create', ['middleware' => [AuthMiddleware::class]]],
     ['POST', '/listings', 'App\\Web\\Controllers\\ListingController#store', ['middleware' => [AuthMiddleware::class]]],
     ['GET', '/listings/[i:id]', 'App\\Web\\Controllers\\ListingController#show'],
+    ['GET', '/listings/[i:id]/edit', 'App\\Web\\Controllers\\ListingController#edit', ['middleware' => [AuthMiddleware::class]]],
+    ['POST', '/listings/[i:id]', 'App\\Web\\Controllers\\ListingController#update', ['middleware' => [AuthMiddleware::class]]],
 ];

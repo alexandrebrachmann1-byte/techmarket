@@ -6,7 +6,7 @@
     <h1>Toutes les annonces</h1>
     <ul>
         {% for listing in listings %}
-            <li>{{ listing.title }}
+            <li><a href="{{ url('/listings/' ~ listing.id) }}">{{ listing.title }}</a>
                 {{ listing.price }} €</li>
         {% else %}
             <li>Aucune annonce pour le moment.</li>

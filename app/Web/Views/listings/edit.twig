@@ -1,0 +1,43 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Modifier l'annonce{% endblock %}
+
+{% block content %}
+    <h1>Modifier l'annonce</h1>
+    <form method="post" action="{{ url('/listings/' ~ listing.id) }}">
+        {{ csrf_field() }}
+        <label>
+            Titre
+            <input type="text" name="title" maxlength="100" required value="{{ old.title ?? listing.title }}">
+        </label>
+        <label>
+            Description
+            <textarea name="description">{{ old.description ?? listing.description }}</textarea>
+        </label>
+        <label>
+            Prix
+            <input type="number" name="price" min="0" step="0.01" required value="{{ old.price ?? listing.price }}">
+        </label>
+        <label>
+            État du produit
+            <select name="item_condition">
+                <option value="new" {% if listing.item_condition == "new" %}selected{% endif %}>Neuf</option>
+                <option value="like_new" {% if listing.item_condition == "like_new" %}selected{% endif %}>Comme neuf</option>
+                <option value="good" {% if listing.item_condition == "good" %}selected{% endif %}>Bon état</option>
+                <option value="fair" {% if listing.item_condition == "fair" %}selected{% endif %}>État correct</option>
+                <option value="for_parts" {% if listing.item_condition == "for_parts" %}selected{% endif %}>Pour pièces</option>
+            </select>
+        </label>
+        <label>
+            Catégorie
+            <select name="category_id">
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category.id == listing.category_id %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <button type="submit">Enregistrer les modifications</button>
+
+    </form>
+{% endblock %}

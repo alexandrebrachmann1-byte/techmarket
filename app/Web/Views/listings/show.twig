@@ -10,5 +10,12 @@
         <li>{{ listing.description }}</li>
     </ul>
 
+    {% if auth_user and auth_user.id == listing.user_id %}
+        <a href="{{ url('/listings/' ~ listing.id ~ '/edit') }}">Modifier</a>
+        <form class="inline" method="post" action="{{ url('/listings/' ~ listing.id ~ '/delete') }}">
+            {{ csrf_field() }}
+            <button type="submit">Supprimer</button>
+        </form>
+    {% endif %}
     <a href="{{ url('/listings') }}">Retour aux annonces</a>
 {% endblock %}

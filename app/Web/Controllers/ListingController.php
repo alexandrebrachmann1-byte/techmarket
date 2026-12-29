@@ -166,4 +166,21 @@ final class ListingController extends Controller
         $this->session->flash('success', 'Annonce modifiée.');
         $this->redirect('/listings/' . $id);
     }
+
+    public function delete(Request $request): void
+    {
+        $id = (int) $request->param('id');
+        $listing = Listing::find($id);
+        if ($listing === null){
+            throw new HttpException(404,"Annonce introuvable.");
+        }
+
+        if ($listing['user_id'] !== $this->auth->id()) {
+            throw new HttpException(403,"Vous ne pouvez pas supprimer cette annonce.");
+        }
+
+        Listing::delete($id);
+        $this->session->flash('success', 'Annonce supprimée.');
+        $this->redirect('/listings');
+    }
 }

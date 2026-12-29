@@ -47,38 +47,17 @@ final class ListingController extends Controller
             $this->redirect('/listings/create');
         }
 
-        $title = trim($input->title); 
-        if ($title === '' || mb_strlen($title) > 100) {
-            $this->session->flash('error', 'Titre trop long ou inexistant');
-            $this->session->flash('old', $request->all());          
-            $this->redirect('/listings/create');
-        }
-
-        $price = $input->price;
-        if ($price < 0) {
-            $this->session->flash('error', 'Prix négatif interdit');
+        $error = $this->listingError($input);
+        if ($error !== null){
+            $this->session->flash('error', $error);
             $this->session->flash('old', $request->all());
             $this->redirect('/listings/create');
+            
         }
-
-        $item_condition = $input->item_condition;
-        $conditions = ["new", "like_new", "good", "fair", "for_parts"];
-        if (!in_array($item_condition, $conditions, true)) {
-            $this->session->flash('error', 'Etat du produit invalide');
-            $this->session->flash('old', $request->all());
-            $this->redirect('/listings/create');
-        }
-
-        $category_id = $input->category_id;
-        if (Category::find($category_id) === null) {
-            $this->session->flash('error', 'Choix de categorie obligatoire');
-            $this->session->flash('old', $request->all());
-            $this->redirect('/listings/create');
-        }
-
+        
         Listing::insert([
             'user_id' => $this->auth->id(),
-            'title' => $title,
+            'title' => trim($input->title),
             'description' => $input->description,
             'price' => $input->price,
             'item_condition' => $input->item_condition,
@@ -126,37 +105,15 @@ final class ListingController extends Controller
             $this->redirect('/listings/' . $id . '/edit');
         }
 
-        $title = trim($input->title); 
-        if ($title === '' || mb_strlen($title) > 100) {
-            $this->session->flash('error', 'Titre trop long ou inexistant');
-            $this->session->flash('old', $request->all());          
-            $this->redirect('/listings/' . $id . '/edit');
-        }
-
-        $price = $input->price;
-        if ($price < 0) {
-            $this->session->flash('error', 'Prix négatif interdit');
-            $this->session->flash('old', $request->all());
-            $this->redirect('/listings/' . $id . '/edit');
-        }
-
-        $item_condition = $input->item_condition;
-        $conditions = ["new", "like_new", "good", "fair", "for_parts"];
-        if (!in_array($item_condition, $conditions, true)) {
-            $this->session->flash('error', 'Etat du produit invalide');
-            $this->session->flash('old', $request->all());
-            $this->redirect('/listings/' . $id . '/edit');
-        }
-
-        $category_id = $input->category_id;
-        if (Category::find($category_id) === null) {
-            $this->session->flash('error', 'Choix de categorie obligatoire');
+        $error = $this->listingError($input);
+        if ($error !== null){
+            $this->session->flash('error', $error);
             $this->session->flash('old', $request->all());
             $this->redirect('/listings/' . $id . '/edit');
         }
 
         Listing::update($id, [
-            'title' => $title,
+            'title' => trim($input->title),
             'description' => $input->description,
             'price' => $input->price,
             'item_condition' => $input->item_condition,
@@ -182,5 +139,31 @@ final class ListingController extends Controller
         Listing::delete($id);
         $this->session->flash('success', 'Annonce supprimée.');
         $this->redirect('/listings');
+    }
+
+    private function listingError(ListingInputDTO $input): ?string
+    {
+        $title = trim($input->title); 
+        if ($title === '' || mb_strlen($title) > 100) {
+            return 'Titre trop long ou inexistant.';
+        }
+
+        $price = $input->price;
+        if ($price < 0) {
+            return 'Prix négatif interdit.';
+        }
+
+        $item_condition = $input->item_condition;
+        $conditions = ["new", "like_new", "good", "fair", "for_parts"];
+        if (!in_array($item_condition, $conditions, true)) {
+            return 'État du produit invalide.';
+        }
+
+        $category_id = $input->category_id;
+        if (Category::find($category_id) === null) {
+            return 'Choix de catégorie obligatoire.';
+        }
+
+        return null;
     }
 }

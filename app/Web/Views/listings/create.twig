@@ -21,11 +21,9 @@
         <label>
             État du produit
             <select name="item_condition">
-                <option value="new">Neuf</option>
-                <option value="like_new">Comme neuf</option>
-                <option value="good">Bon état</option>
-                <option value="fair">État correct</option>
-                <option value="for_parts">Pour pièces</option>
+                {% for key, value in conditions %}
+                    <option value="{{ key }}">{{ value }}</option>
+                {% endfor %}
             </select>
         </label>
         <label>

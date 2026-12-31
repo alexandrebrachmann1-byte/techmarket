@@ -11,6 +11,14 @@ final class Listing extends Model
 {
     protected static string $table = 'listings';
 
+    public const CONDITIONS = [
+        'new' => 'Neuf',
+        'like_new' => 'Comme neuf',
+        'good' => 'Bon état',
+        'fair' => 'État correct',
+        'for_parts' => 'Pour pièces'
+    ];
+
     public static function allWithCategory(): array
     {
         return self::query("SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 

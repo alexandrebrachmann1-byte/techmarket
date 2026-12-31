@@ -28,13 +28,15 @@ final class ListingController extends Controller
         if ($listing === null){
             throw new HttpException(404,"Annonce introuvable");
         }
-        $this->view('listings/show.twig', ['listing' => $listing]);
+        $this->view('listings/show.twig', ['listing' => $listing,
+                                           'conditions' => Listing::CONDITIONS]);
     }
 
     public function create(Request $request): void
     {
         $categories = Category::all();
-        $this->view('listings/create.twig', ['categories' => $categories]);
+        $this->view('listings/create.twig', ['categories' => $categories,
+                                             'conditions' => Listing::CONDITIONS]);
     }
 
     public function store(Request $request): void
@@ -82,7 +84,8 @@ final class ListingController extends Controller
 
         $categories = Category::all();
         $this->view('listings/edit.twig', ['categories' => $categories,
-                                              'listing' => $listing]);
+                                            'listing' => $listing,
+                                            'conditions' => Listing::CONDITIONS]);
     }
 
     public function update(Request $request): void
@@ -154,8 +157,7 @@ final class ListingController extends Controller
         }
 
         $item_condition = $input->item_condition;
-        $conditions = ["new", "like_new", "good", "fair", "for_parts"];
-        if (!in_array($item_condition, $conditions, true)) {
+        if (!array_key_exists($item_condition, Listing::CONDITIONS)) {
             return 'État du produit invalide.';
         }
 

@@ -21,11 +21,9 @@
         <label>
             État du produit
             <select name="item_condition">
-                <option value="new" {% if listing.item_condition == "new" %}selected{% endif %}>Neuf</option>
-                <option value="like_new" {% if listing.item_condition == "like_new" %}selected{% endif %}>Comme neuf</option>
-                <option value="good" {% if listing.item_condition == "good" %}selected{% endif %}>Bon état</option>
-                <option value="fair" {% if listing.item_condition == "fair" %}selected{% endif %}>État correct</option>
-                <option value="for_parts" {% if listing.item_condition == "for_parts" %}selected{% endif %}>Pour pièces</option>
+                {% for key, value in conditions %}
+                    <option value="{{ key }}" {% if listing.item_condition == key  %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
             </select>
         </label>
         <label>

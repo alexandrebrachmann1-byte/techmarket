@@ -7,7 +7,8 @@
     <ul>
         {% for listing in listings %}
             <li><a href="{{ url('/listings/' ~ listing.id) }}">{{ listing.title }}</a>
-                {{ listing.price }} €</li>
+                {{ listing.price }} €
+                {{ listing.category_name ?? "Sans catégorie" }}</li>
         {% else %}
             <li>Aucune annonce pour le moment.</li>
         {% endfor %}

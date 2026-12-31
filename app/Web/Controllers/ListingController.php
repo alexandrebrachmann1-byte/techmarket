@@ -17,14 +17,14 @@ final class ListingController extends Controller
         
     public function index(Request $request): void
     {
-        $listings = Listing::all();
+        $listings = Listing::allWithCategory();
         $this->view('listings/index.twig', ['listings' => $listings]);
     }
 
     public function show(Request $request): void
     {
         $id = (int) $request->param('id');
-        $listing = Listing::find($id);
+        $listing = Listing::findWithCategory($id);
         if ($listing === null){
             throw new HttpException(404,"Annonce introuvable");
         }

@@ -11,5 +11,23 @@ final class Listing extends Model
 {
     protected static string $table = 'listings';
 
+    public static function allWithCategory(): array
+    {
+        return self::query("SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
+                            FROM listings AS l 
+                            LEFT JOIN categories AS c 
+                            ON l.category_id = c.id 
+                            ORDER BY l.created_at DESC");
+    }
+
+    public static function findWithCategory(int $id): ?array
+    {
+        $rows = self::query("SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
+                            FROM listings AS l 
+                            LEFT JOIN categories AS c 
+                            ON l.category_id = c.id 
+                            WHERE l.id = ?", [$id]); 
+        return $rows[0] ?? null;
+    }
 
 }

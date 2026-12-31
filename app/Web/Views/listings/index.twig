@@ -4,6 +4,10 @@
 
 {% block content %}
     <h1>Toutes les annonces</h1>
+    <form action="{{ url('/listings') }}" method="GET">
+        <input type="text" name="keyword" value="{{ keyword }}">
+        <button>Rechercher</button>
+    </form>
     <ul>
         {% for listing in listings %}
             <li><a href="{{ url('/listings/' ~ listing.id) }}">{{ listing.title }}</a>

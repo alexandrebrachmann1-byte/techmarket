@@ -19,13 +19,14 @@ final class Listing extends Model
         'for_parts' => 'Pour pièces'
     ];
 
-    public static function allWithCategory(): array
+    public static function search(string $keyword): array
     {
         return self::query("SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
                             FROM listings AS l 
                             LEFT JOIN categories AS c 
                             ON l.category_id = c.id 
-                            ORDER BY l.created_at DESC");
+                            WHERE l.title LIKE ?
+                            ORDER BY l.created_at DESC", ['%' . $keyword . '%']);
     }
 
     public static function findWithCategory(int $id): ?array

@@ -18,6 +18,8 @@
                 <option value="{{ key }}" {% if key == condition %} selected {% endif %}>{{ value }}</option>
             {% endfor %}
         </select>
+        <input type="number" name="price_min" min="0" step="0.01" value="{{ priceMin > 0 ? priceMin : '' }}" placeholder="Prix min">
+        <input type="number" name="price_max" min="0" step="0.01" value="{{ priceMax > 0 ? priceMax : '' }}" placeholder="Prix max">
         <button>Rechercher</button>
     </form>
     <ul>

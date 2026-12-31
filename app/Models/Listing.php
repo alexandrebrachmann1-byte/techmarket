@@ -19,7 +19,7 @@ final class Listing extends Model
         'for_parts' => 'Pour pièces'
     ];
 
-    public static function search(string $keyword, int $categoryId): array
+    public static function search(string $keyword, int $categoryId, string $condition): array
     {
         $sql = "SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
                 FROM listings AS l 
@@ -28,9 +28,14 @@ final class Listing extends Model
                 WHERE l.title LIKE ?";
         $params = ['%' . $keyword . '%'];
 
-        if ($categoryId >0){
+        if ($categoryId > 0){
             $sql .= " AND l.category_id = ?";
             $params[] = $categoryId;
+        }
+
+        if ($condition !== ''){
+            $sql .= " AND l.item_condition = ?";
+            $params[] = $condition;
         }
 
         $sql .= " ORDER BY l.created_at DESC";

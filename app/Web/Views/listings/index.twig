@@ -12,6 +12,12 @@
                 <option value="{{ category.id }}" {% if category.id == categoryId %} selected {% endif %}>{{ category.name }}</option>
             {% endfor %}
         </select>
+        <select name="item_condition">
+            <option value="">Tous les états</option>
+            {% for key, value in conditions %}
+                <option value="{{ key }}" {% if key == condition %} selected {% endif %}>{{ value }}</option>
+            {% endfor %}
+        </select>
         <button>Rechercher</button>
     </form>
     <ul>

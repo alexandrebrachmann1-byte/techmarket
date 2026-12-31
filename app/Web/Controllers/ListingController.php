@@ -19,12 +19,15 @@ final class ListingController extends Controller
     {
         $keyword = $request->input('keyword', '');
         $categoryId = (int) $request->input('category_id', 0);
-        $listings = Listing::search($keyword, $categoryId);
+        $condition = $request->input('item_condition', '');
+        $listings = Listing::search($keyword, $categoryId, $condition);
         $categories = Category::all();
         $this->view('listings/index.twig', ['listings' => $listings,
                                             'categories' => $categories,
                                             'keyword' => $keyword,
-                                            'categoryId' => $categoryId]);
+                                            'categoryId' => $categoryId,
+                                            'condition' => $condition,
+                                            'conditions' => Listing::CONDITIONS]);
     }
 
     public function show(Request $request): void

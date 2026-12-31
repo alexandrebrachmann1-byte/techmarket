@@ -19,14 +19,22 @@ final class Listing extends Model
         'for_parts' => 'Pour pièces'
     ];
 
-    public static function search(string $keyword): array
+    public static function search(string $keyword, int $categoryId): array
     {
-        return self::query("SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
-                            FROM listings AS l 
-                            LEFT JOIN categories AS c 
-                            ON l.category_id = c.id 
-                            WHERE l.title LIKE ?
-                            ORDER BY l.created_at DESC", ['%' . $keyword . '%']);
+        $sql = "SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
+                FROM listings AS l 
+                LEFT JOIN categories AS c 
+                ON l.category_id = c.id 
+                WHERE l.title LIKE ?";
+        $params = ['%' . $keyword . '%'];
+
+        if ($categoryId >0){
+            $sql .= " AND l.category_id = ?";
+            $params[] = $categoryId;
+        }
+
+        $sql .= " ORDER BY l.created_at DESC";
+        return self::query($sql, $params);
     }
 
     public static function findWithCategory(int $id): ?array

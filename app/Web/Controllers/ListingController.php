@@ -18,11 +18,13 @@ final class ListingController extends Controller
     public function index(Request $request): void
     {
         $keyword = $request->input('keyword', '');
-        $listings = Listing::search($keyword);
+        $categoryId = (int) $request->input('category_id', 0);
+        $listings = Listing::search($keyword, $categoryId);
         $categories = Category::all();
         $this->view('listings/index.twig', ['listings' => $listings,
                                             'categories' => $categories,
-                                            'keyword' => $keyword]);
+                                            'keyword' => $keyword,
+                                            'categoryId' => $categoryId]);
     }
 
     public function show(Request $request): void

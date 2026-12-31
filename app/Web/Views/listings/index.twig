@@ -6,6 +6,12 @@
     <h1>Toutes les annonces</h1>
     <form action="{{ url('/listings') }}" method="GET">
         <input type="text" name="keyword" value="{{ keyword }}">
+        <select name="category_id">
+            <option value="0">Toutes les catégories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if category.id == categoryId %} selected {% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
         <button>Rechercher</button>
     </form>
     <ul>

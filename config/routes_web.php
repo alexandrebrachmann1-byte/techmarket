@@ -33,4 +33,8 @@ return [
     ['GET', '/listings/[i:id]/edit', 'App\\Web\\Controllers\\ListingController#edit', ['middleware' => [AuthMiddleware::class]]],
     ['POST', '/listings/[i:id]', 'App\\Web\\Controllers\\ListingController#update', ['middleware' => [AuthMiddleware::class]]],
     ['POST', '/listings/[i:id]/delete', 'App\\Web\\Controllers\\ListingController#delete', ['middleware' => [AuthMiddleware::class]]],
+
+    // Comptes
+    ['GET', '/account', 'App\\Web\\Controllers\\AccountController#edit', ['middleware' => [AuthMiddleware::class]]],
+    ['POST', '/account', 'App\\Web\\Controllers\\AccountController#update', ['middleware' => [AuthMiddleware::class]]],
 ];

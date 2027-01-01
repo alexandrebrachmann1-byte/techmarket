@@ -24,4 +24,9 @@ final class User extends Model
     {
         return self::table()->where('email', '=', $email)->first();
     }
+
+    public static function findByUsername(string $username): ?array
+    {
+        return self::table()->where('username', '=', $username)->first();
+    }
 }

@@ -15,7 +15,7 @@
             <a href="{{ url('/listings') }}">Annonces</a>
             {% if auth_user %}
                 <a href="{{ url('/listings/create') }}">Publier une annonce</a>
-                <span>{{ auth_user.username }}</span>
+                <a href="{{ url('/account') }}">{{ auth_user.username }}</a>
                 <form class="inline" method="post" action="{{ url('/logout') }}">
                     {{ csrf_field() }}
                     <button type="submit">Déconnexion</button>

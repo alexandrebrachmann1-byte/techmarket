@@ -18,6 +18,10 @@
             Mot de passe
             <input type="password" name="password" required>
         </label>
+        <label>
+            J'accepte que mes données soient utilisées pour le fonctionnement du site
+            <input type="checkbox" name="consent" value="1" required>
+        </label>
         <button type="submit">Créer le compte</button>
         <a href="{{ url('/login') }}">Déjà inscrit</a>
     </form>

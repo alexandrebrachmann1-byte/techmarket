@@ -84,6 +84,12 @@ final class AuthController extends Controller
             $this->redirect('/register');
         }
 
+        if ($input->consent === false) {
+            $this->session->flash('error', 'Consentement non coché');
+            $this->session->flash('old', $request->all());
+            $this->redirect('/register');
+        }
+
         $email = $this->normalizeEmail($input->email);
         if ($email === null) {
             $this->session->flash('errors', ['email' => 'Adresse e-mail invalide.']);

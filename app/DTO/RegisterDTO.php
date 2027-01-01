@@ -12,4 +12,5 @@ final class RegisterDTO extends DTO
     public string $username;
     public string $email;
     public string $password;
+    public bool $consent = false;
 }

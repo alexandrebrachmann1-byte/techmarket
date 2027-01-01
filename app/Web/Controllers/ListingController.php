@@ -71,6 +71,14 @@ final class ListingController extends Controller
             $this->redirect('/listings/create');
             
         }
+
+        $error = $this->photoError($_FILES['photo']);
+        if ($error !== null){
+            $this->session->flash('error', $error);
+            $this->session->flash('old', $request->all());
+            $this->redirect('/listings/create');
+            
+        }
         
         Listing::insert([
             'user_id' => $this->auth->id(),
@@ -179,6 +187,28 @@ final class ListingController extends Controller
         $category_id = $input->category_id;
         if (Category::find($category_id) === null) {
             return 'Choix de catégorie obligatoire.';
+        }
+
+        return null;
+    }
+
+    private function photoError(array $photo): ?string
+    {
+        if ($photo['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        
+        if ($photo['error'] !== UPLOAD_ERR_OK) {
+            return "l'envoi a échoué";
+        }
+
+        if ($photo['size'] > 5 * 1024 * 1024) {
+            return "photo trop lourde";
+        }
+
+        $types = ["image/jpeg", "image/png", "image/webp"];
+        if (!in_array(mime_content_type($photo['tmp_name']), $types, true)) {
+            return "Fichier non autorisé";
         }
 
         return null;

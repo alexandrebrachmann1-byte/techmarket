@@ -4,7 +4,7 @@
 
 {% block content %}
     <h1>Créer une annonce</h1>
-    <form method="post" action="{{ url('/listings') }}">
+    <form method="post" action="{{ url('/listings') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
         <label>
             Titre
@@ -33,6 +33,10 @@
                     <option value="{{ category.id }}">{{ category.name }}</option>
                 {% endfor %}
             </select>
+        </label>
+        <label>
+            Photo
+            <input type="file" name="photo" accept="image/*">
         </label>
 
         <button type="submit">Créer l'annonce</button>

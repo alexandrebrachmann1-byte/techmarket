@@ -22,7 +22,8 @@ final class ListingController extends Controller
         $condition = $request->input('item_condition', '');
         $priceMin = (float) $request->input('price_min', 0);
         $priceMax = (float) $request->input('price_max', 0);
-        $listings = Listing::search($keyword, $categoryId, $condition, $priceMin, $priceMax);
+        $sort = $request->input('sort', 'newest');
+        $listings = Listing::search($keyword, $categoryId, $condition, $priceMin, $priceMax, $sort);
         $categories = Category::all();
         $this->view('listings/index.twig', ['listings' => $listings,
                                             'categories' => $categories,
@@ -31,6 +32,7 @@ final class ListingController extends Controller
                                             'condition' => $condition,
                                             'priceMin' => $priceMin,
                                             'priceMax' => $priceMax,
+                                            'sort' => $sort,
                                             'conditions' => Listing::CONDITIONS]);
     }
 

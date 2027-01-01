@@ -19,7 +19,14 @@ final class Listing extends Model
         'for_parts' => 'Pour pièces'
     ];
 
-    public static function search(string $keyword, int $categoryId, string $condition, float $priceMin, float $priceMax): array
+    public const SORTS = [
+        'newest' => 'l.created_at DESC',
+        'oldest' => 'l.created_at ASC',
+        'price_asc' => 'l.price ASC',
+        'price_desc' => 'l.price DESC'
+    ];
+
+    public static function search(string $keyword, int $categoryId, string $condition, float $priceMin, float $priceMax, string $sort): array
     {
         $sql = "SELECT l.id, l.title, l.description, l.price, l.item_condition, l.user_id, l.category_id, l.created_at, l.updated_at, c.name AS category_name 
                 FROM listings AS l 
@@ -48,7 +55,8 @@ final class Listing extends Model
             $params[] = $priceMax;
         }
 
-        $sql .= " ORDER BY l.created_at DESC";
+        $orderBy = self::SORTS[$sort] ?? self::SORTS['newest'];
+        $sql .= " ORDER BY " . $orderBy;
         return self::query($sql, $params);
     }
 
